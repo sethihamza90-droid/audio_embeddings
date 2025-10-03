@@ -1,0 +1,11 @@
+﻿.venv/
+__pycache__/
+*.pyc
+*.pt
+*.ckpt
+*.ckpt.*
+*.npz
+*.onnx
+audio/
+.idea/
+weights/
