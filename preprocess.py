@@ -1,3 +1,5 @@
+# fix: ensure audio is resampled to 16kHz before framing
+
 import numpy as np
 import soundfile as sf
 import librosa
