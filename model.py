@@ -5,7 +5,7 @@ import torch.nn as nn
 class VGGish(nn.Module):
     def __init__(self):
         super().__init__()
-
+        # conv blocks 1-4 with maxpool layers matching original VGGish architecture
         self.features = nn.Sequential(
             # block 1
             nn.Conv2d(1, 64, kernel_size=3, padding=1),
