@@ -31,7 +31,7 @@ class VGGish(nn.Module):
             nn.ReLU(inplace=True),
             nn.MaxPool2d(kernel_size=2, stride=2),
         )
-
+        # classifier head: two 4096-dim fc layers followed by 128-dim embedding layer
         self.classifier = nn.Sequential(
             nn.Linear(512 * 6 * 4, 4096),
             nn.ReLU(inplace=True),
