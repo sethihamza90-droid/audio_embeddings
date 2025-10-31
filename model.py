@@ -1,3 +1,4 @@
+# quick test: dummy input (3, 96, 64) through full model produces (3, 128) output
 import torch
 import torch.nn as nn
 
