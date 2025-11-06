@@ -1,3 +1,4 @@
+# mapped conv layer names between TF checkpoint and PyTorch state dict
 import numpy as np
 import torch
 import tensorflow as tf
