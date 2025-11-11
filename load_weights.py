@@ -52,11 +52,14 @@ def load_into_torch(model, tf_weights):
 
         tf_val = tf_weights[tf_key]
 
-        # conv weights: TF is (H, W, in, out) → PyTorch is (out, in, H, W)
+        # conv weights: TF is (H, W, in, out) - PyTorch is (out, in, H, W)
+        # conv weights: TF stores as (H,W,in,out) — must transpose to PyTorch (out,in,H,W)
+        if "weight" in torch_key and tf_val.ndim == 4:
+            tf_val = tf_val.transpose(3, 2, 0, 1)
         if "weight" in torch_key and tf_val.ndim == 4:
             tf_val = tf_val.transpose(3, 2, 0, 1)
 
-        # fc weights: TF is (in, out) → PyTorch is (out, in)
+        # fc weights: TF is (in, out) - PyTorch is (out, in)
         if "weight" in torch_key and tf_val.ndim == 2:
             tf_val = tf_val.T
 
