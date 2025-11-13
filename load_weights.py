@@ -59,7 +59,7 @@ def load_into_torch(model, tf_weights):
         if "weight" in torch_key and tf_val.ndim == 4:
             tf_val = tf_val.transpose(3, 2, 0, 1)
 
-        # fc weights: TF is (in, out) - PyTorch is (out, in)
+        # fc weights: TF stores as (in,out) — must transpose to PyTorch (out,in)
         if "weight" in torch_key and tf_val.ndim == 2:
             tf_val = tf_val.T
 
