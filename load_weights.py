@@ -86,6 +86,6 @@ if __name__ == "__main__":
     model = VGGish()
     model = load_into_torch(model, tf_weights)
     model.eval()
-
+    # save ported weights to disk for use in export and inference pipeline
     torch.save(model.state_dict(), "weights/vggish_pytorch.pt")
     print("\nSaved weights/vggish_pytorch.pt")
