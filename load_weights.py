@@ -1,6 +1,7 @@
 # mapped conv layer names between TF checkpoint and PyTorch state dict
 # all 18 layers loading cleanly — no shape mismatches
 # comparing TF and PyTorch outputs on same input to verify correctness
+# small numerical diffs expected between TF and PyTorch due to floating point order
 import numpy as np
 import torch
 import tensorflow as tf
