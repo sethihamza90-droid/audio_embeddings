@@ -1,3 +1,4 @@
+# updated to opset 18 — opset 12 not supported by current onnxscript version
 import torch
 import numpy as np
 import onnxruntime as ort
